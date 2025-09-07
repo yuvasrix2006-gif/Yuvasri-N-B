@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuvasri | Portfolio</title>
+  <style>
+    body {
+      margin:0; font-family:Arial,sans-serif; cursor:none;
+      background:#0a0a0a; color:#eee;
+      scroll-behavior:smooth;
+    }
+
+    /* Cursor */
+    .cursor {
+      position:fixed;width:20px;height:20px;border-radius:50%;
+      background:rgba(0,255,255,0.7);
+      pointer-events:none;transform:translate(-50%,-50%);
+      box-shadow:0 0 20px cyan,0 0 40px cyan;z-index:9999;
+    }
+
+    /* Navbar */
+    .navbar {
+      position:fixed;top:0;left:0;right:0;
+      background:rgba(0,0,0,0.8);display:flex;justify-content:center;
+      padding:15px;z-index:1000;backdrop-filter:blur(6px);
+    }
+    .navbar a {
+      margin:0 15px;color:cyan;text-decoration:none;font-weight:bold;
+      padding:8px 14px;border-radius:8px;transition:0.3s;
+    }
+    .navbar a:hover {background:magenta;color:white;box-shadow:0 0 10px magenta,0 0 20px cyan;}
+    .navbar a.active {background:cyan;color:black;box-shadow:0 0 15px cyan,0 0 30px cyan;}
+
+    /* Sections */
+    section {min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:60px 20px;}
+    h1 {font-size:2.5rem;text-align:center;margin-bottom:20px;}
+
+    /* Hero */
+    #home {display:flex;flex-wrap:wrap;}
+    .hero-left,.hero-right {flex:1;min-width:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px;}
+    .hero-left h1 {font-size:3rem;text-shadow:0 0 10px cyan,0 0 20px cyan;}
+    .toggle-btn {margin-top:20px;padding:10px 20px;border:none;border-radius:20px;background:cyan;cursor:pointer;}
+    #particles-js {position:absolute;width:100%;height:100%;z-index:0;}
+
+    /* About */
+    #about {background:#111;color:#eee;text-align:center;}
+    #about .details {max-width:600px;line-height:1.8;font-size:1.1rem;background:rgba(0,0,0,0.6);padding:20px;border-radius:12px;box-shadow:0 0 10px cyan;}
+
+    /* Flip Cards (Projects & Certificates) */
+    .card-container {display:flex;flex-wrap:wrap;gap:30px;justify-content:center;}
+    .card{width:250px;height:200px;perspective:1000px;}
+    .card-inner{position:relative;width:100%;height:100%;transition:transform 0.8s;transform-style:preserve-3d;}
+    .card:hover .card-inner{transform:rotateY(180deg);}
+    .card-front,.card-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border:2px solid cyan;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;}
+    .card-front{background:#222;color:cyan;font-weight:bold;font-size:1.2rem;}
+    .card-back{background:#333;transform:rotateY(180deg);color:#fff;font-size:0.95rem;line-height:1.4;}
+
+    /* Hobbies (Neon Cards) */
+    .hobby-cards {display:flex;gap:30px;flex-wrap:wrap;justify-content:center;}
+    .hobby {
+      background:#111;border:2px solid cyan;border-radius:12px;
+      padding:20px;width:220px;text-align:center;
+      box-shadow:0 0 10px cyan,0 0 20px magenta;
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .hobby:hover {transform:scale(1.05);box-shadow:0 0 20px magenta,0 0 40px cyan;}
+    .hobby span {font-size:2.5rem;display:block;margin-bottom:10px;}
+    .hobby h3 {margin:10px 0;color:cyan;}
+    .hobby p {font-size:0.95rem;color:#ccc;}
+
+    /* Skills */
+    .skills-container {width:80%;max-width:600px;}
+    .skill {margin:15px 0;}
+    .skill-name {margin-bottom:5px;font-weight:bold;color:cyan;}
+    .progress-bar {
+      width:100%;background:#222;border-radius:10px;overflow:hidden;
+      box-shadow:0 0 10px cyan;
+    }
+    .progress {
+      height:20px;border-radius:10px;
+      background:linear-gradient(90deg,cyan,magenta);
+      width:0;text-align:right;padding-right:5px;
+      font-size:0.8rem;color:black;font-weight:bold;
+      animation:fillBar 2s forwards;
+    }
+    @keyframes fillBar {
+      from {width:0;}
+      to {width:var(--level);}
+    }
+
+    /* Contact */
+    .contact-form {display:flex;flex-direction:column;width:300px;gap:10px;}
+    .contact-form input,.contact-form textarea{padding:10px;border-radius:8px;border:none;}
+    .contact-form button{padding:10px;background:yellow;border:none;border-radius:8px;cursor:pointer;font-weight:bold;}
+    .contact-form button:hover{background:orange;color:white;box-shadow:0 0 10px orange,0 0 20px yellow;}
+  </style>
+</head>
+<body>
+  <div class="cursor"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#hobbies">Hobbies</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home">
+    <div class="hero-left">
+      <h1>Yuvasri</h1>
+      <p>BCA Student | Arcot Sri Mahalakshmi Women's College</p>
+      <button class="toggle-btn" onclick="toggleMode()">Toggle Light/Dark</button>
+    </div>
+    <div class="hero-right">
+      <div id="particles-js"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h1>👩‍💻 About Me</h1>
+    <div class="details">
+      <p>Hi, I'm <strong>Yuvasri</strong>, a passionate <strong>BCA student</strong> at <strong>Arcot Sri Mahalakshmi Women's College</strong>.</p>
+      <p>I enjoy learning about <strong>web development</strong> and building creative projects with <strong>HTML, CSS, and JavaScript</strong>.</p>
+      <p>💡 <b>Goal:</b> To become an innovative software developer and create solutions that make a difference.</p>
+    </div>
+  </section>
+
+  <!-- Certificates -->
+  <section id="certificates">
+    <h1>📜 Certificates</h1>
+    <div class="card-container">
+      <div class="card"><div class="card-inner">
+        <div class="card-front">Web Development Basics</div>
+        <div class="card-back">Certification covering HTML, CSS, and JavaScript fundamentals.</div>
+      </div></div>
+      <div class="card"><div class="card-inner">
+        <div class="card-front">Fundamentals of Web Apps</div>
+        <div class="card-back">Certification in building and deploying web applications.</div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- Hobbies -->
+  <section id="hobbies">
+    <h1>🎉 My Hobbies</h1>
+    <div class="hobby-cards">
+      <div class="hobby">
+        <span>🏸</span>
+        <h3>Badminton</h3>
+        <p>I love playing badminton to stay active and healthy.</p>
+      </div>
+      <div class="hobby">
+        <span>💃</span>
+        <h3>Dancing</h3>
+        <p>Dancing makes me feel energetic and creative.</p>
+      </div>
+      <div class="hobby">
+        <span>📚</span>
+        <h3>Reading</h3>
+        <p>Reading inspires me and builds my imagination.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h1>🛠️ My Skills</h1>
+    <div class="skills-container">
+      <div class="skill">
+        <div class="skill-name">HTML</div>
+        <div class="progress-bar"><div class="progress" style="--level:90%;">90%</div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">CSS</div>
+        <div class="progress-bar"><div class="progress" style="--level:85%;">85%</div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">JavaScript</div>
+        <div class="progress-bar"><div class="progress" style="--level:70%;">75%</div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">Python</div>
+        <div class="progress-bar"><div class="progress" style="--level:65%;">80%</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h1>📬 Contact Me</h1>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <script>
+    // Particles
+    particlesJS("particles-js",{particles:{number:{value:80},size:{value:3},move:{speed:2},line_linked:{enable:true},color:{value:"#00ffff"}}});
+
+    // Cursor
+    const cursor=document.querySelector('.cursor');
+    document.addEventListener('mousemove',e=>{
+      cursor.style.left=e.pageX+'px';
+      cursor.style.top=e.pageY+'px';
+    });
+
+    // Light/Dark Toggle
+    function toggleMode(){
+      document.body.classList.toggle("dark-mode");
+      document.body.classList.toggle("light-mode");
+    }
+
+    // Active nav highlight on scroll
+    const sections=document.querySelectorAll("section");
+    const navLinks=document.querySelectorAll(".navbar a");
+    window.addEventListener("scroll",()=>{
+      let current="";
+      sections.forEach(sec=>{
+        const top=window.scrollY;
+        if(top>=sec.offsetTop-60){ current=sec.getAttribute("id"); }
+      });
+      navLinks.forEach(link=>{
+        link.classList.remove("active");
+        if(link.getAttribute("href")==="#"+current){link.classList.add("active");}
+      });
+    });
+  </script>
+</body>
+</html>
